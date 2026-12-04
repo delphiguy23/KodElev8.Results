@@ -168,8 +168,7 @@ public class Tests
     {
         var someValue = 9;
 
-        var result1 = someValue.ToResults();
-        var result2 = result1.Validate<int>(x => x < 10, "Value cant be less than 10");
+        var result2 = someValue.Validate<int>(x => x < 10, "Value cant be less than 10");
 
         result2.IsFailure().Should().BeTrue();
         result2.Messages.Should().Contain("Value cant be less than 10");
