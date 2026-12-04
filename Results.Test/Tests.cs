@@ -81,9 +81,7 @@ public class Tests
     [Fact]
     public void FromSomethingThenToIs1()
     {
-        string? text = null;
-
-        var result = ResultsTo.Success<string>(null);
+        var result = ResultsTo.Success<string>(null!);
         var _result = result.Is(x => !string.IsNullOrEmpty(x));
 
         _result.IsFailure().Should().BeTrue();
