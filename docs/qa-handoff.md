@@ -14,10 +14,10 @@ Baseline documents: [IR-8 API baseline](ir-8-api-baseline.md) (agreed contract) 
 | Item | Value |
 | --- | --- |
 | Candidate packages | `KodElev8.Results.1.0.0-rc.1.nupkg`, `KodElev8.Results.AspNetCore.1.0.0-rc.1.nupkg` |
-| Library source commit packed | `PENDING-IR-9-RECORD` |
-| Recording commit (this document) | `PENDING-IR-9-RECORD` |
-| SHA-256 (core) | `PENDING-IR-9-RECORD` |
-| SHA-256 (AspNetCore) | `PENDING-IR-9-RECORD` |
+| Library source commit packed | `5b4b864612c3d81fdaa94a7aaa45358747917066` |
+| Recording commit (this document) | the single child commit of the source commit above on `feat/ir-9-regression-ci-qa-artifacts`; full SHA in the IR-9 Jira comment |
+| SHA-256 (core) | `d2d98b6bdfb0fc5647bd78158c94b5131b681aff28edc9c6e99c621afa685270` |
+| SHA-256 (AspNetCore) | `05fdc1568af3a4c5658a49fa53691762a5e6bcb5d96a615e035109407434df56` |
 | Local artifact location | `artifacts/packages/` (gitignored; produced by the pack command below from the recorded commit) |
 | CI artifact location | GitHub Actions run for the recording commit uploads `candidate-packages` (the `.nupkg` files and `SHA256SUMS.txt`) |
 
@@ -147,13 +147,14 @@ MvcConsumer (net8.0 … net11.0):
   .NETCoreApp,Version=v9.0 on .NET 9.0.23: … (same, net9.0/net10.0/net11.0 lines analogous)
 
 python3 samples/verify-dependencies.py
-  KodElev8.Results.1.0.0-rc.1.nupkg: source <library commit>; packages []; frameworks {}
-  KodElev8.Results.AspNetCore.1.0.0-rc.1.nupkg: source <library commit>; packages [('KodElev8.Results', '1.0.0-rc.1')]; frameworks {4 × Microsoft.AspNetCore.App}
+  KodElev8.Results.1.0.0-rc.1.nupkg: source 5b4b864612c3d81fdaa94a7aaa45358747917066; packages []; frameworks {}
+  KodElev8.Results.AspNetCore.1.0.0-rc.1.nupkg: source 5b4b864612c3d81fdaa94a7aaa45358747917066; packages [('KodElev8.Results', '1.0.0-rc.1')]; frameworks {4 × Microsoft.AspNetCore.App}
   CleanConsoleConsumer net8.0…net11.0: packages KodElev8.Results/1.0.0-rc.1; frameworks Microsoft.NETCore.App
   MvcConsumer net8.0…net11.0: packages KodElev8.Results.AspNetCore/1.0.0-rc.1, KodElev8.Results/1.0.0-rc.1; frameworks Microsoft.AspNetCore.App, Microsoft.NETCore.App
 
 sha256sum artifacts/packages/*.nupkg
-  PENDING-IR-9-RECORD
+  d2d98b6bdfb0fc5647bd78158c94b5131b681aff28edc9c6e99c621afa685270  KodElev8.Results.1.0.0-rc.1.nupkg
+  05fdc1568af3a4c5658a49fa53691762a5e6bcb5d96a615e035109407434df56  KodElev8.Results.AspNetCore.1.0.0-rc.1.nupkg
 ```
 
 ## Acceptance criteria checklist
