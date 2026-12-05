@@ -1,10 +1,4 @@
-
-Results.Test/obj/
-
-Results/bin/
-
-Results/obj/
-
+[Bb]in/
+[Oo]bj/
 Folder.DotSettings.user
-
-Results.Test/bin/
+/artifacts/
