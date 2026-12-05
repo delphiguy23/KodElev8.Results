@@ -1,0 +1,75 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  DOTNET_NOLOGO: '1'
+
+jobs:
+  build-test-pack-verify:
+    name: restore / build / test / pack / package consumers
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Framework matrix: net8.0, net9.0, net10.0, net11.0.
+      # All four are GA SDKs on the runner (11.0.x is GA since November 2026);
+      # no preview feed or preview SDK setup is required. The newest installed
+      # SDK (11.x) builds every TFM; each TFM is executed by dotnet test/run.
+      - name: Install .NET SDKs (8, 9, 10, 11)
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+            10.0.x
+            11.0.x
+
+      - name: Restore
+        run: dotnet restore KodElev8.Results.sln
+
+      - name: Build (warnings as errors)
+        run: dotnet build KodElev8.Results.sln -c Release --no-restore -warnaserror
+
+      - name: Test (net8.0 / net9.0 / net10.0 / net11.0)
+        run: dotnet test KodElev8.Results.sln -c Release --no-build
+
+      - name: Pack candidate packages
+        run: dotnet pack KodElev8.Results.sln -c Release --no-build -o artifacts/packages
+
+      - name: Record candidate package SHA-256
+        run: sha256sum artifacts/packages/*.nupkg | tee artifacts/packages/SHA256SUMS.txt
+
+      - name: Build console consumer sample (warnings as errors)
+        run: dotnet build samples/CleanConsoleConsumer -c Release -warnaserror
+
+      - name: Build MVC consumer sample (warnings as errors)
+        run: dotnet build samples/MvcConsumer -c Release -warnaserror
+
+      - name: Run console consumer sample (framework matrix)
+        run: |
+          for tfm in net8.0 net9.0 net10.0 net11.0; do
+            dotnet run --project samples/CleanConsoleConsumer -c Release -f "$tfm" --no-build
+          done
+
+      - name: Run MVC consumer sample (framework matrix)
+        run: |
+          for tfm in net8.0 net9.0 net10.0 net11.0; do
+            dotnet run --project samples/MvcConsumer -c Release -f "$tfm" --no-build
+          done
+
+      - name: Verify packed and restored dependency graphs
+        run: python3 samples/verify-dependencies.py
+
+      - name: Upload candidate packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: candidate-packages
+          path: |
+            artifacts/packages/*.nupkg
+            artifacts/packages/SHA256SUMS.txt
+          if-no-files-found: error

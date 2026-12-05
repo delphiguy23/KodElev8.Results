@@ -26,6 +26,7 @@
 
     <ItemGroup>
       <ProjectReference Include="..\Results\Results.csproj" />
+      <ProjectReference Include="..\Results.AspNetCore\Results.AspNetCore.csproj" />
     </ItemGroup>
 
 
