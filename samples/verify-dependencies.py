@@ -7,7 +7,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 FRAMEWORKS = ("net8.0", "net9.0", "net10.0", "net11.0")
-VERSION = "1.0.0-rc.1"
+VERSION = "2.0.0-rc.1"
 CORE = "KodElev8.Results"
 MVC = "KodElev8.Results.AspNetCore"
 DOTNET = "Microsoft.NETCore.App"

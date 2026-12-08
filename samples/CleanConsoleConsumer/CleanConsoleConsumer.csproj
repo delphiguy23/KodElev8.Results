@@ -7,6 +7,6 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="KodElev8.Results" Version="[1.0.0-rc.1]" />
+        <PackageReference Include="KodElev8.Results" Version="[2.0.0-rc.1]" />
     </ItemGroup>
 </Project>

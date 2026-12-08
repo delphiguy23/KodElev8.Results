@@ -33,13 +33,13 @@ jobs:
         run: dotnet restore KodElev8.Results.sln
 
       - name: Build (warnings as errors)
-        run: dotnet build KodElev8.Results.sln -c Release --no-restore -warnaserror
+        run: dotnet build KodElev8.Results.sln -c Release --no-restore -warnaserror -p:ContinuousIntegrationBuild=true
 
       - name: Test (net8.0 / net9.0 / net10.0 / net11.0)
         run: dotnet test KodElev8.Results.sln -c Release --no-build
 
       - name: Pack candidate packages
-        run: dotnet pack KodElev8.Results.sln -c Release --no-build -o artifacts/packages
+        run: dotnet pack KodElev8.Results.sln -c Release --no-build -p:ContinuousIntegrationBuild=true -o artifacts/packages
 
       - name: Record candidate package SHA-256
         run: sha256sum artifacts/packages/*.nupkg | tee artifacts/packages/SHA256SUMS.txt

@@ -4,11 +4,19 @@ Result contracts, builders, validation, and fluent composition for .NET 8, 9, 10
 
 ## Installation
 
-Add this reference to your project. For the release candidate, restore using a local feed containing the packed packages.
+Install the prerelease package from NuGet.org:
+
+```bash
+dotnet add package KodElev8.Results --version 2.0.0-rc.1
+# or with --prerelease to select the latest prerelease
+dotnet add package KodElev8.Results --prerelease
+```
+
+Or add the package reference directly to your project file:
 
 ```xml
 <ItemGroup>
-    <PackageReference Include="KodElev8.Results" Version="1.0.0-rc.1" />
+    <PackageReference Include="KodElev8.Results" Version="2.0.0-rc.1" />
 </ItemGroup>
 ```
 
@@ -33,9 +41,13 @@ The `Validate` predicate returns true when the value violates the rule.
 
 Add the optional adapter to projects that call `ToActionResult`. The adapter brings in the core package and the `Microsoft.AspNetCore.App` shared framework.
 
+```bash
+dotnet add package KodElev8.Results.AspNetCore --version 2.0.0-rc.1
+```
+
 ```xml
 <ItemGroup>
-    <PackageReference Include="KodElev8.Results.AspNetCore" Version="1.0.0-rc.1" />
+    <PackageReference Include="KodElev8.Results.AspNetCore" Version="2.0.0-rc.1" />
 </ItemGroup>
 ```
 
@@ -45,7 +57,12 @@ using Results;
 var actionResult = ResultsTo.Success(10).ToActionResult();
 ```
 
-When migrating from the original source project, replace the project reference with the package reference and rebuild MVC callers. All three `ToActionResult` overloads keep their signatures and `Results` namespace. They now live in `Results.AspNetCore.dll`. The core assembly remains `Results.dll`.
+## Release Notes & Breaking Changes (`1.0.0` → `2.0.0-rc.1`)
+
+- **Breaking change (package split):** Extracted the three `ToActionResult` MVC extension methods out of `KodElev8.Results` (`Results.dll`) into the optional `KodElev8.Results.AspNetCore` (`Results.AspNetCore.dll`) package, and removed the legacy `Microsoft.AspNetCore.Mvc` `2.2.0` dependency from the core package.
+- **Migration from `1.0.0` (or the original source project):** Replace your `KodElev8.Results` `1.0.0` reference with `2.0.0-rc.1`. Projects calling `ToActionResult` must also add `KodElev8.Results.AspNetCore` `2.0.0-rc.1` and rebuild. All three `ToActionResult` overloads keep their exact signatures and `Results` namespace; the core assembly remains `Results.dll`.
+- **Multi-targeting & zero core dependencies:** Both packages now target `net8.0`, `net9.0`, `net10.0`, and `net11.0`. `KodElev8.Results` has zero NuGet dependencies (implicit `Microsoft.NETCore.App` only).
+- **Known limitations carried into `2.0.0-rc.1`:** `UnAuthorized` maps to HTTP 200; parameterless `ResultsTo.Updated()` produces `Deleted`; `Validate` (`true` = violation) and `Is` (`true` = acceptance) retain opposite polarity; `FromException` includes `exception.ToString()` in HTTP 500 bodies; trimming and Native AOT remain unverified. See [docs/ir-6-guard-semantics.md](docs/ir-6-guard-semantics.md) and [docs/ir-8-api-baseline.md](docs/ir-8-api-baseline.md) for full details.
 
 ## Build and verify
 
