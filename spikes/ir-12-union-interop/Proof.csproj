@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <UseAppHost>false</UseAppHost>
+    <TargetFramework Condition="'$(SpikeTarget)' == ''">net11.0</TargetFramework>
+    <TargetFramework Condition="'$(SpikeTarget)' != ''">$(SpikeTarget)</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="KodElev8.Results.AspNetCore" Version="[1.0.0-rc.1]" />
+    <Compile Remove="Native.cs" Condition="'$(NativeUnion)' != 'true'" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(NativeUnion)' == 'true'">
+    <DefineConstants>$(DefineConstants);NATIVE_UNION</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(OmitCase)' == 'true'">
+    <DefineConstants>$(DefineConstants);OMIT_CASE</DefineConstants>
+  </PropertyGroup>
+</Project>
