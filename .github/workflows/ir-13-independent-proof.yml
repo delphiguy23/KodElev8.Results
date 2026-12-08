@@ -1,0 +1,49 @@
+name: IR-13 independent union proof
+on:
+  push:
+    branches: [qa/ir-13-union-proof]
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 20ffd34ed947e3d07701fff4531fef8b899737aa
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.428
+            9.0.321
+            10.0.404
+            11.0.100
+      - name: Execute pinned IR-12 harness independently
+        shell: bash
+        run: |
+          set -uo pipefail
+          report="$RUNNER_TEMP/ir-13-proof"
+          mkdir -p "$report"
+          {
+            git rev-parse HEAD
+            test "$(git rev-parse HEAD)" = "20ffd34ed947e3d07701fff4531fef8b899737aa" || exit 1
+            test -z "$(git status --porcelain)" || exit 1
+            uname -a
+            dotnet --list-sdks
+            dotnet --list-runtimes
+            command -v rg
+            bash spikes/ir-12-union-interop/run.sh
+            rc=$?
+            echo "HARNESS_EXIT_CODE=$rc"
+            exit "$rc"
+          } 2>&1 | tee "$report/output.log"
+      - name: Retain execution evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ir-13-proof-evidence
+          path: ${{ runner.temp }}/ir-13-proof/output.log
+          if-no-files-found: error
