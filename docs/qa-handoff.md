@@ -9,6 +9,15 @@ acceptance checklist. QA ownership stays with IR-10; this handoff does not trans
 Baseline documents: [IR-8 API baseline](ir-8-api-baseline.md) (agreed contract) and
 [IR-6 guard/message/HTTP semantics](ir-6-guard-semantics.md) (pinned semantics, no deltas in IR-9).
 
+> **IR-11 release update (`2.0.0-rc.1`):** Because `Kodelev8.Results` `1.0.0` was already
+> published on NuGet.org (2025-01-22, commit `c43ccb2f67816ad9ced6071430266ded10b9f0dd`,
+> `net8.0` + `Microsoft.AspNetCore.Mvc 2.2.0`), `1.0.0-rc.1` would sort below `1.0.0` in
+> SemVer 2.0.0 and `1.0.0` cannot be overwritten. Under IR-11, the release version was bumped
+> to **`2.0.0-rc.1`** (reflecting the breaking extraction of `KodElev8.Results.AspNetCore`),
+> `ContinuousIntegrationBuild=true` was enabled in `.github/workflows/ci.yml`, and the
+> canonical release artifacts are the archived `main` CI `candidate-packages` `.nupkg` files
+> verified and recorded on Jira `IR-11`. The IR-9 historical log below is preserved as-is.
+
 ## Artifact identity
 
 | Item | Value |

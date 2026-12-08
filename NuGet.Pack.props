@@ -1,9 +1,11 @@
 <Project>
     <PropertyGroup>
-        <Version>1.0.0-rc.1</Version>
+        <Version>2.0.0-rc.1</Version>
         <Authors>KodElev8</Authors>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <PackageProjectUrl>https://github.com/delphiguy23/KodElev8.Results</PackageProjectUrl>
         <PackageReadmeFile>README.md</PackageReadmeFile>
+        <PackageReleaseNotes>2.0.0-rc.1: Breaking change from 1.0.0 — extracted ASP.NET Core MVC ToActionResult extensions out of KodElev8.Results (Results.dll) into the optional KodElev8.Results.AspNetCore (Results.AspNetCore.dll) package and removed the legacy Microsoft.AspNetCore.Mvc 2.2.0 dependency from core. Multi-targets net8.0, net9.0, net10.0, and net11.0 with zero NuGet dependencies in core. MVC callers upgrading from 1.0.0 must add KodElev8.Results.AspNetCore and rebuild.</PackageReleaseNotes>
         <RepositoryUrl>https://github.com/delphiguy23/KodElev8.Results</RepositoryUrl>
         <RepositoryType>git</RepositoryType>
         <PublishRepositoryUrl>true</PublishRepositoryUrl>
