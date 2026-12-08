@@ -1,0 +1,55 @@
+name: IR-13 independent union proof
+on:
+  push:
+    branches:
+      - qa/ir-13-union-verification
+permissions:
+  contents: read
+jobs:
+  union-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout exact reviewed PR head
+        uses: actions/checkout@v4
+        with:
+          ref: '20ffd34ed947e3d07701fff4531fef8b899737aa'
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify clean checkout
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = '20ffd34ed947e3d07701fff4531fef8b899737aa'
+          test -z "$(git status --porcelain)"
+      - name: Install pinned SDKs
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.428
+            9.0.321
+            10.0.404
+            11.0.100
+      - name: Execute unmodified IR-12 proof
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/ir13-evidence"
+          {
+            echo "Reviewed head: $(git rev-parse HEAD)"
+            uname -a
+            dotnet --info
+            dotnet --list-sdks
+            dotnet --list-runtimes
+            command -v rg
+          } 2>&1 | tee "$RUNNER_TEMP/ir13-evidence/environment.txt"
+          set +e
+          bash spikes/ir-12-union-interop/run.sh 2>&1 | tee "$RUNNER_TEMP/ir13-evidence/proof.log"
+          statuses=("${PIPESTATUS[@]}")
+          printf 'Harness exit: %s\nLog capture exit: %s\n' "${statuses[0]}" "${statuses[1]}" | tee "$RUNNER_TEMP/ir13-evidence/exit.txt"
+          test "${statuses[0]}" -eq 0 && test "${statuses[1]}" -eq 0
+      - name: Upload independent evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ir13-union-proof-evidence
+          path: ${{ runner.temp }}/ir13-evidence/
+          if-no-files-found: warn
